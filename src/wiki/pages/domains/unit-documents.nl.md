@@ -11,7 +11,7 @@ summary: De handleidingen, certificaten, tekeningen en CE-verklaringen van een a
 </script>
 
 Bij een apparaat hoort papier: de handleiding van de fabrikant, een keuringscertificaat, een
-tekening van hoe het is ingebouwd, de prestatieverklaring met de CE-markering. Fieldworks bewaart
+tekening van hoe het is ingebouwd, de prestatieverklaring met de CE-markering. Solofy Connect bewaart
 ze bij het apparaat, zodat wie ervoor staat ze op zijn telefoon kan openen.
 
 Elk document heeft een **titel** ("Gebruikershandleiding Crawford SD 4000"), een **soort**

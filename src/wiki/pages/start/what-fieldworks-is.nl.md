@@ -1,5 +1,5 @@
 ---
-title: Wat Fieldworks is
+title: Wat Solofy Connect is
 summary: Een app voor buitendienstwerk, om werk bij klanten op locatie te plannen, uit te voeren en te factureren.
 ---
 
@@ -9,7 +9,7 @@ summary: Een app voor buitendienstwerk, om werk bij klanten op locatie te planne
 	import DocsPointer from "#wiki/parts/docs-pointer.svelte";
 </script>
 
-Fieldworks is een app voor buitendienstwerk: het kantoor plant opdrachten voor de vestigingen
+Solofy Connect is een app voor buitendienstwerk: het kantoor plant opdrachten voor de vestigingen
 van klanten, monteurs voeren ze uit, en klanten volgen alles in hun eigen portaal.
 
 Een bedrijf dat bij zijn klanten apparatuur installeert, onderhoudt en keurt (deuren, docks,
@@ -58,7 +58,7 @@ Alles draait om een paar soorten gegevens:
 
 <HowItWorks />
 
-Fieldworks is een SvelteKit-app op Svelte 5, met remote functions (functies op de server die een
+Solofy Connect is een SvelteKit-app op Svelte 5, met remote functions (functies op de server die een
 pagina rechtstreeks kan aanroepen), op SQLite met Drizzle: libsql op Node, een Durable Object op Cloudflare.
 Inloggen gaat met better-auth, de teksten met Paraglide (Engels en Nederlands), en de tooling is
 Vite+ met pnpm.

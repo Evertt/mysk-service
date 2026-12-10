@@ -11,7 +11,7 @@ summary: De elf optionele modules, hoe een tenant ze aan- en uitzet, en wat van 
   import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-Fieldworks heeft een kern: opdrachten, klanten, apparatuur en monteurs, met daaromheen de
+Solofy Connect heeft een kern: opdrachten, klanten, apparatuur en monteurs, met daaromheen de
 kantoorapp, het monteursportaal en het klantportaal. Al het andere is een **module**, een functie
 die een tenant (een organisatie in de app) aan of uit kan zetten. Een tenant die nooit onderhoud
 plant, heeft geen onderhoudspagina's, geen onderhoudskolommen en geen onderhoudstaken. Bij SHLTR,

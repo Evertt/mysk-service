@@ -15,7 +15,7 @@ covers: []
   import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-Fieldworks has a core: orders, customers, equipment and engineers, with the office, the engineer
+Solofy Connect has a core: orders, customers, equipment and engineers, with the office, the engineer
 portal and the customer portal around them. Everything else is a **module**, a feature a tenant can
 switch on or off. A tenant that never plans maintenance has no maintenance pages, no maintenance
 columns and no maintenance jobs. SHLTR, the demo tenant, has all eleven on.

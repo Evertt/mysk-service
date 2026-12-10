@@ -15,7 +15,7 @@ covers: []
 	import LiveFlow from "#wiki/widgets/live-flow/live-flow.svelte";
 </script>
 
-Nobody presses reload in Fieldworks. When a planner schedules an order, the order's page, the
+Nobody presses reload in Solofy Connect. When a planner schedules an order, the order's page, the
 orders list, the dashboard's numbers and the engineer's list of today's work all update a moment
 later, in every browser that has them open.
 

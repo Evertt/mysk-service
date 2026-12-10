@@ -10,10 +10,10 @@ summary: Elke wijziging aan een record wordt vastgelegd, met wie hem maakte en w
 	import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-Elke keer dat iemand iets aanmaakt, wijzigt of verwijdert, schrijft Fieldworks een logregel in het
+Elke keer dat iemand iets aanmaakt, wijzigt of verwijdert, schrijft Solofy Connect een logregel in het
 log: wie het deed, wat er gebeurde, bij welk record, en bij een wijziging welke velden van wat naar
 wat gingen ("status: nieuw → ingepland"). Werk dat het systeem zelf doet, zoals een dagelijkse taak
-die een opdracht maakt uit een onderhoudsplan, komt er ook in, als "Fieldworks (automatisch)".
+die een opdracht maakt uit een onderhoudsplan, komt er ook in, als "Solofy Connect (automatisch)".
 
 Je komt het log op drie plekken tegen:
 

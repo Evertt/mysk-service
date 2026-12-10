@@ -10,7 +10,7 @@ summary: De app draait als een Cloudflare Worker waarvan één Durable Object de
 	import SourceLink from "#wiki/parts/source-link.svelte";
 </script>
 
-Fieldworks kan op twee plekken draaien. Op een gewone Node-server gebruikt het een libsql-database
+Solofy Connect kan op twee plekken draaien. Op een gewone Node-server gebruikt het een libsql-database
 (een lokaal bestand, of Turso). Op **Cloudflare Workers** draait het aan de edge (op servers dicht
 bij de gebruiker), met de database in hetzelfde proces, en zo draaien de productie- en de
 staging-omgeving.

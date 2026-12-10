@@ -14,10 +14,10 @@ covers: []
 	import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-Every time someone creates, changes or deletes a record, Fieldworks writes an entry: who did it,
+Every time someone creates, changes or deletes a record, Solofy Connect writes an entry: who did it,
 what they did, to which record, and for a change, which fields went from what to what ("status:
 quote → scheduled"). Work that the system does by itself, such as a daily job that makes an order
-from a maintenance plan, is logged too, as "Fieldworks (automatic)".
+from a maintenance plan, is logged too, as "Solofy Connect (automatic)".
 
 You meet the log in three places:
 

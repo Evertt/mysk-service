@@ -34,7 +34,7 @@ export async function documentPdf(doc: BillingDocument): Promise<Uint8Array> {
 	const pdf = await PDFDocument.create();
 	pdf.setTitle(view.title);
 	pdf.setAuthor(doc.organization);
-	pdf.setCreator("Fieldworks");
+	pdf.setCreator("Solofy Connect");
 	const regular = await pdf.embedFont(StandardFonts.Helvetica);
 	const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
 

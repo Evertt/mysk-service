@@ -166,7 +166,7 @@ describe("searchIndex", () => {
 		expect(searchIndex()).toBe(searchIndex(wikiPages, "nl"));
 		expect(searchIndex()).toContainEqual({
 			slug: "start/what-fieldworks-is",
-			title: "Wat Fieldworks is",
+			title: "Wat Solofy Connect is",
 		});
 	});
 });

@@ -11,7 +11,7 @@ summary: Open pagina's werken zichzelf bij als iemand wijzigt wat ze tonen, via 
 	import LiveFlow from "#wiki/widgets/live-flow/live-flow.svelte";
 </script>
 
-In Fieldworks drukt niemand op herladen. Plant een planner een opdracht in, dan werken de pagina
+In Solofy Connect drukt niemand op herladen. Plant een planner een opdracht in, dan werken de pagina
 van de opdracht, de opdrachtenlijst, de cijfers op het dashboard en de lijst met het werk van
 vandaag van de monteur zich een moment later bij, in elke browser waarin ze openstaan.
 

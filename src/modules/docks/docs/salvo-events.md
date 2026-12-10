@@ -1,6 +1,6 @@
 # The Salvo event feed
 
-How the Salvo dock hardware (or whatever relays it) tells Fieldworks what happens at a tenant's docks.
+How the Salvo dock hardware (or whatever relays it) tells Solofy Connect what happens at a tenant's docks.
 The real Salvo integration isn't known yet (open question 16 in `docs/plans/shltr-domain.md`): this is
 the contract the docks module offers, and what an adapter for Salvo's own API or events would post.
 For the demo, the app simulates SHLTR's docks by itself: its simulation (`server/simulation.ts`, on
@@ -55,13 +55,13 @@ An empty batch (`{ "events": [] }`) is a heartbeat: it applies nothing but runs 
 
 Every event has exactly these fields (any other is refused):
 
-| Field     | What                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------ |
-| `id`      | The event's own id, 1–100 characters, unique for the tenant: an id seen before is skipped. |
-| `type`    | One of the types below.                                                                    |
-| `dock`    | The dock's code as it's set up in Fieldworks (`DOCK 05`): one of the token tenant's docks. |
-| `at`      | When it happened: ISO 8601 with an offset (`Z` or `+02:00`); at most 5 minutes ahead.      |
-| `payload` | Only for the types that take one, with only the fields listed.                             |
+| Field     | What                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `id`      | The event's own id, 1–100 characters, unique for the tenant: an id seen before is skipped.     |
+| `type`    | One of the types below.                                                                        |
+| `dock`    | The dock's code as it's set up in Solofy Connect (`DOCK 05`): one of the token tenant's docks. |
+| `at`      | When it happened: ISO 8601 with an offset (`Z` or `+02:00`); at most 5 minutes ahead.          |
+| `payload` | Only for the types that take one, with only the fields listed.                                 |
 
 | Type         | Payload                                                                 | What it does                                                                              |
 | ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |

@@ -15,7 +15,7 @@ covers: []
 </script>
 
 A unit comes with paper: the manufacturer's manual, an inspection certificate, a drawing of how it
-was built in, its declaration of performance with the CE mark. Fieldworks keeps them with the unit,
+was built in, its declaration of performance with the CE mark. Solofy Connect keeps them with the unit,
 so whoever stands in front of it can open them on their phone.
 
 Each document has a **title** ("Gebruikershandleiding Crawford SD 4000"), a **kind** (manual,

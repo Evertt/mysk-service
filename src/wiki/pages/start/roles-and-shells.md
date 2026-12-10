@@ -1,6 +1,6 @@
 ---
 title: Roles and shells
-summary: Who uses Fieldworks, the three shells they work in, and what each role can do there.
+summary: Who uses Solofy Connect, the three shells they work in, and what each role can do there.
 section: start
 order: 2
 status: built
@@ -14,7 +14,7 @@ covers: [shell:office, shell:engineer, shell:customer]
 	import RoleSwitcher from "#wiki/widgets/role-switcher/role-switcher.svelte";
 </script>
 
-Fieldworks has one app but three **shells**: the office app, the engineer portal and the customer
+Solofy Connect has one app but three **shells**: the office app, the engineer portal and the customer
 portal. A person works in one of them, chosen by their role in the organization. Each shell has
 its own pages, its own menu and its own limits on what it shows.
 

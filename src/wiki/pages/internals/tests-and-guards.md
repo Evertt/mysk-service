@@ -13,7 +13,7 @@ covers: []
 	import SourceLink from "#wiki/parts/source-link.svelte";
 </script>
 
-Fieldworks is built so that the wrong way to do something fails a test, with a message that names the
+Solofy Connect is built so that the wrong way to do something fails a test, with a message that names the
 right way. That is how a codebase that many people, and many agents, work on at once stays one
 codebase.
 

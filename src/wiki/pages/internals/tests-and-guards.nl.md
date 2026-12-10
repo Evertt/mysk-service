@@ -9,7 +9,7 @@ summary: Vier soorten tests, plus guard specs die de handgeschreven manier weige
 	import SourceLink from "#wiki/parts/source-link.svelte";
 </script>
 
-Fieldworks is zo gebouwd dat de verkeerde manier om iets te doen een test laat mislukken, met een
+Solofy Connect is zo gebouwd dat de verkeerde manier om iets te doen een test laat mislukken, met een
 melding die de goede manier noemt. Zo blijft een codebase waar veel mensen, en veel agents,
 tegelijk aan werken één codebase.
 

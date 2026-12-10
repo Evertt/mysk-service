@@ -20,7 +20,7 @@ afterEach(() => overwriteGetLocale(englishByDefault));
 describe("/wiki/[...slug]", () => {
 	test("loads a known slug", async () => {
 		const loaded = await loadSlug("start/what-fieldworks-is");
-		expect(loaded.text).toMatchObject({ title: "What Fieldworks is", lang: "en" });
+		expect(loaded.text).toMatchObject({ title: "What Solofy Connect is", lang: "en" });
 		expect(loaded.untranslated).toBe(false);
 		expect(loaded.component).toBe(
 			(await pageBySlug("start/what-fieldworks-is")!.text.en.load()).default,
@@ -30,7 +30,7 @@ describe("/wiki/[...slug]", () => {
 	test("loads the Dutch twin for a Dutch visitor", async () => {
 		overwriteGetLocale(() => "nl");
 		const loaded = await loadSlug("start/what-fieldworks-is");
-		expect(loaded.text).toMatchObject({ title: "Wat Fieldworks is", lang: "nl" });
+		expect(loaded.text).toMatchObject({ title: "Wat Solofy Connect is", lang: "nl" });
 		expect(loaded.untranslated).toBe(false);
 		expect(loaded.component).toBe(
 			(await pageBySlug("start/what-fieldworks-is")!.text.nl!.load()).default,

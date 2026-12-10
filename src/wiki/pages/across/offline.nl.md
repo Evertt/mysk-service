@@ -10,7 +10,7 @@ summary: Een service worker laat de kantoorapp direct reageren door te tonen wat
 	import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-Dit is deels gebouwd, en de titel belooft meer dan het doet: Fieldworks is geen offline app. Een
+Dit is deels gebouwd, en de titel belooft meer dan het doet: Solofy Connect is geen offline app. Een
 service worker (een script dat de browser los van de pagina draait) maakt de kantoorapp snel en komt door
 korte onderbrekingen van de verbinding heen. Zonder verbinding werken kan er niet mee.
 

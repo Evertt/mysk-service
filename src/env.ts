@@ -24,8 +24,9 @@ export const variables = defineEnvVars({
 		schema: (value) => value || undefined,
 	},
 	MAIL_FROM: {
-		description: "Optional. The sender of the app's mail, e.g. `Fieldworks <noreply@example.com>`.",
-		schema: (value) => value || "Fieldworks <noreply@fieldworks.example>",
+		description:
+			"Optional. The sender of the app's mail, e.g. `Solofy Connect <noreply@example.com>`.",
+		schema: (value) => value || "Solofy Connect <noreply@solofy-connect.example>",
 	},
 	MAIL_OUTBOX: {
 		description:

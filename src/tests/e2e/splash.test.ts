@@ -25,13 +25,13 @@ describe("on a full page load", () => {
 			await fetch(new URL("/login", baseURL), { headers: { cookie: "PARAGLIDE_LOCALE=en" } })
 		).text();
 		expect(html).toMatch(/<div id="splash" role="status">/);
-		expect(html).toContain("Loading Fieldworks…");
+		expect(html).toContain("Loading Solofy Connect…");
 		expect(html).not.toContain("%splash.label%");
 
 		const dutch = await fetch(new URL("/login", baseURL), {
 			headers: { cookie: "PARAGLIDE_LOCALE=nl" },
 		});
-		expect(await dutch.text()).toContain("Fieldworks laden…");
+		expect(await dutch.text()).toContain("Solofy Connect laden…");
 
 		// No stylesheet blocks the paint: each is preloaded, and a plain one only without JavaScript.
 		const head = html

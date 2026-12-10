@@ -8,7 +8,7 @@ import type { Component } from "svelte";
 
 import { m } from "#lib/paraglide/messages.js";
 
-import SolofyMark from "./solofy-mark.svelte";
+import SolofyMark from "../solofy-mark.svelte";
 
 /** A platform's monthly prices, in cents: what the partner pays it, and the advised end prices. */
 export interface LicenceModel {

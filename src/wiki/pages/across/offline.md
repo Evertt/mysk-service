@@ -14,7 +14,7 @@ covers: []
 	import TryIt from "#wiki/parts/try-it.svelte";
 </script>
 
-This is partly built, and the title promises more than it does: Fieldworks is not an offline app. A
+This is partly built, and the title promises more than it does: Solofy Connect is not an offline app. A
 service worker makes the office fast and gets through short drops in the connection. It does not
 let you work without one.
 

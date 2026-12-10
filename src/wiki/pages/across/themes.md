@@ -23,7 +23,7 @@ covers:
 	import ThemeGallery from "#wiki/widgets/theme-gallery/theme-gallery.svelte";
 </script>
 
-Fieldworks can look like six different products. Everyone picks a theme and a mode in the header
+Solofy Connect can look like six different products. Everyone picks a theme and a mode in the header
 (and on the sign-in page): the theme switcher, and the mode switcher with Light, Dark and System,
 which follows your device's setting. The choice is kept in a cookie for a year, so it is the same on
 your next visit and, since the server reads the cookie, there is no flash of the wrong colours while

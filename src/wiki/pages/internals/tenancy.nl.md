@@ -10,7 +10,7 @@ summary: Organisaties zijn eigenaar van alle bedrijfsgegevens, en elke query, el
 	import TenancySimulator from "#wiki/widgets/tenancy-simulator/tenancy-simulator.svelte";
 </script>
 
-Fieldworks bedient veel bedrijven vanuit één app en één database. Elk bedrijf is een
+Solofy Connect bedient veel bedrijven vanuit één app en één database. Elk bedrijf is een
 **organisatie** (een _tenant_), en die is eigenaar van zijn klanten, apparaten, monteurs,
 opdrachten, facturen en alles wat je verder ziet. Iemand bij het ene bedrijf kan de records van een
 ander bedrijf niet zien, niet wijzigen en zelfs niet te weten komen: niet via een lijst, een

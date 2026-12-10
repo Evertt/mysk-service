@@ -10,7 +10,7 @@ summary: Zes uiterlijken voor de hele app, elk in licht en donker, gekozen in de
 	import ThemeGallery from "#wiki/widgets/theme-gallery/theme-gallery.svelte";
 </script>
 
-Fieldworks kan eruitzien als zes verschillende producten. Iedereen kiest een thema en een modus in
+Solofy Connect kan eruitzien als zes verschillende producten. Iedereen kiest een thema en een modus in
 de kopbalk (en op de inlogpagina): de themakiezer, en de moduskiezer met Licht, Donker en
 Systeem, dat de instelling van je apparaat volgt. De keuze wordt een jaar bewaard in een cookie,
 dus bij je volgende bezoek is hij hetzelfde, en omdat de server de cookie leest, flitsen er geen

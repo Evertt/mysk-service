@@ -1,6 +1,6 @@
 ---
 title: Rollen en shells
-summary: Wie Fieldworks gebruiken, de drie shells waarin ze werken, en wat elke rol daar kan.
+summary: Wie Solofy Connect gebruiken, de drie shells waarin ze werken, en wat elke rol daar kan.
 ---
 
 <script>
@@ -10,7 +10,7 @@ summary: Wie Fieldworks gebruiken, de drie shells waarin ze werken, en wat elke 
 	import RoleSwitcher from "#wiki/widgets/role-switcher/role-switcher.svelte";
 </script>
 
-Fieldworks is één app met drie **shells** (omgevingen, elk met eigen pagina's): de kantoorapp,
+Solofy Connect is één app met drie **shells** (omgevingen, elk met eigen pagina's): de kantoorapp,
 het monteursportaal en het klantportaal. Iemand werkt in één daarvan, en welke dat is, hangt af van
 zijn rol in de organisatie. Elke shell heeft eigen pagina's, een eigen menu en eigen grenzen aan
 wat hij laat zien.

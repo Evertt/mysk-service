@@ -1,5 +1,5 @@
 ---
-title: What Fieldworks is
+title: What Solofy Connect is
 summary: A field-service app for planning, doing and billing work at customers' sites.
 section: start
 order: 1
@@ -13,7 +13,7 @@ covers: []
 	import DocsPointer from "#wiki/parts/docs-pointer.svelte";
 </script>
 
-Fieldworks is a field-service app: the office plans orders for customers' sites, engineers carry
+Solofy Connect is a field-service app: the office plans orders for customers' sites, engineers carry
 them out, and customers follow along in their own portal.
 
 A company that installs, services and inspects equipment at its customers' sites (doors, docks,
@@ -59,7 +59,7 @@ Everything hangs on a few records:
 
 <HowItWorks />
 
-Fieldworks is a SvelteKit app (Svelte 5, remote functions) on SQLite with Drizzle: libsql on
+Solofy Connect is a SvelteKit app (Svelte 5, remote functions) on SQLite with Drizzle: libsql on
 Node, a Durable Object on Cloudflare. Sign-in is better-auth, text is Paraglide (English and
 Dutch), and the tooling is Vite+ and pnpm.
 

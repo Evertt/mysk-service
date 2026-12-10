@@ -14,7 +14,7 @@ covers: []
 	import SourceLink from "#wiki/parts/source-link.svelte";
 </script>
 
-Fieldworks can run in two places. On a plain Node server it uses a libsql database (a local file,
+Solofy Connect can run in two places. On a plain Node server it uses a libsql database (a local file,
 or Turso). On **Cloudflare Workers** it runs at the edge with its database inside the same process,
 which is how the production and staging deployments run.
 

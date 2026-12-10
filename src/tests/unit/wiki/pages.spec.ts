@@ -292,7 +292,7 @@ describe("the real pages", () => {
 
 	test("a page with its twin has its Dutch text, which loads", async () => {
 		const page = pageBySlug("start/what-fieldworks-is");
-		expect(page?.text.nl?.title).toBe("Wat Fieldworks is");
+		expect(page?.text.nl?.title).toBe("Wat Solofy Connect is");
 		expect(page?.text.nl?.headings.length).toBe(page?.text.en.headings.length);
 		expect((await page!.text.nl!.load()).default).toBeTypeOf("function");
 		expect(pageBySlug("start/what-fieldworks-is.nl")).toBeUndefined();

@@ -14,7 +14,7 @@ covers: []
 	import TenancySimulator from "#wiki/widgets/tenancy-simulator/tenancy-simulator.svelte";
 </script>
 
-Fieldworks serves many companies from one app and one database. Each company is an **organization**
+Solofy Connect serves many companies from one app and one database. Each company is an **organization**
 (a tenant), and it owns its customers, units, engineers, orders, invoices and everything else you
 see. Someone at one company cannot see, change or even find out about another company's records:
 not through a list, a search, a link someone sends them, or an id typed into the address bar. A
