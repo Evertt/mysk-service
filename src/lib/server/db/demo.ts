@@ -198,6 +198,33 @@ export const demoUsers: DemoUser[] = [
 					unit: "Wheel-Lok Dock 07",
 				},
 				{
+					description:
+						"Sleutel zit vast in de schakelkast van dock 6, de deur gaat niet meer dicht en we kunnen niet laden.",
+					priority: "high",
+					hoursAgo: 2,
+					unit: "Salvo schakelkast Dock 06",
+				},
+				{
+					description:
+						"Wheel-Lok dock 7 klemt nog steeds, chauffeur kreeg hem er bijna niet uit. Graag snel kijken.",
+					priority: "normal",
+					hoursAgo: 3,
+					unit: "Wheel-Lok Dock 07",
+				},
+				{
+					description: "Display van de schakelkast dock 10 flikkert af en toe, verder werkt alles.",
+					priority: "normal",
+					hoursAgo: 5,
+					unit: "Salvo schakelkast Dock 10",
+				},
+				{
+					description:
+						"Deurtje van de schakelkast dock 1 heeft een deuk en kras na een tik van een heftruck. Sluit nog wel.",
+					priority: "normal",
+					hoursAgo: 26,
+					unit: "Salvo schakelkast Dock 01",
+				},
+				{
 					description: "Schakelkast dock 9 geeft steeds de melding 'sensor' op het display.",
 					priority: "high",
 					hoursAgo: 76,

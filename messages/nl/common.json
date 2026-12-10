@@ -354,5 +354,6 @@
 	"common_scan_type": "Code typen",
 	"common_scan_code_label": "Serienummer of code",
 	"common_scan_code_placeholder": "Onder de QR-code",
-	"common_scan_open": "Openen"
+	"common_scan_open": "Openen",
+	"common_nav_assistant": "Planningsassistent"
 }

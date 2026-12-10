@@ -1,0 +1,85 @@
+/**
+ * The planning assistant's page (`/assistant`): every report awaiting acceptance with the
+ * assistant's proposal (`getTriage`, per report), and accepting the ones the planner ticked in one
+ * go, each planned on its proposed engineer and slot. Any office member, as accepting is.
+ */
+import { and, desc, eq } from "drizzle-orm";
+import * as v from "valibot";
+
+import { date, time } from "#lib/schema.ts";
+import { inTenant, tenantJoin } from "#lib/server/auth/index.ts";
+import { db } from "#lib/server/db/index.ts";
+import { customer, order, orderRequest } from "#lib/server/db/schema.ts";
+import { forMembers } from "#lib/server/remote-functions.ts";
+
+import { getOrder } from "../order.remote.ts";
+import { orderCommitted } from "../server/hooks.ts";
+import { transitionOrder } from "../server/lifecycle.ts";
+import { orderByNumber } from "../server/lookup.ts";
+import { listedUnitsOf } from "../server/units.ts";
+
+/** The tenant's reports awaiting acceptance, newest first, with their customer and units. */
+export const getAssistantQueue = forMembers.query(async () => {
+	const rows = await db
+		.select({
+			id: order.id,
+			number: order.number,
+			description: order.description,
+			priority: order.priority,
+			createdAt: order.createdAt,
+			customer: customer.name,
+			reporterName: orderRequest.reporterName,
+		})
+		.from(order)
+		.innerJoin(...tenantJoin(customer, order.customerId))
+		.leftJoin(orderRequest, eq(orderRequest.orderId, order.id))
+		.where(and(inTenant(order), eq(order.status, "awaiting_acceptance")))
+		.orderBy(desc(order.createdAt));
+	const units = await listedUnitsOf(rows.map((row) => row.id));
+	return rows.map(({ id, ...row }) => ({
+		...row,
+		units: (units.get(id) ?? []).map((unit) => unit.name ?? unit.serialNumber),
+	}));
+});
+
+/**
+ * Accepts the ticked reports, each planned on its proposed engineer, day and time, each in its
+ * own transaction: one that's refused (decided meanwhile, say) leaves the others accepted. Answers
+ * the numbers accepted and refused.
+ */
+export const approveProposals = forMembers.command(
+	v.pipe(
+		v.array(
+			v.object({
+				number: v.string(),
+				engineerId: v.pipe(v.number(), v.integer(), v.minValue(1)),
+				day: date(),
+				time: time(),
+			}),
+		),
+		v.maxLength(50),
+	),
+	async (proposals) => {
+		const accepted: string[] = [];
+		const refused: string[] = [];
+		for (const proposal of proposals) {
+			try {
+				const { id } = await orderByNumber(proposal.number);
+				await db.transaction((tx) =>
+					transitionOrder(tx, {
+						verb: "accept",
+						id,
+						plan: { engineerId: proposal.engineerId, day: proposal.day, time: proposal.time },
+					}),
+				);
+				accepted.push(proposal.number);
+				void getOrder(proposal.number).refresh();
+				orderCommitted({ number: proposal.number });
+			} catch {
+				refused.push(proposal.number);
+			}
+		}
+		void getAssistantQueue().refresh();
+		return { accepted, refused };
+	},
+);

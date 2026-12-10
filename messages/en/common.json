@@ -354,5 +354,6 @@
 	"common_scan_type": "Type the code",
 	"common_scan_code_label": "Serial number or code",
 	"common_scan_code_placeholder": "Under the QR code",
-	"common_scan_open": "Open"
+	"common_scan_open": "Open",
+	"common_nav_assistant": "Planning assistant"
 }
