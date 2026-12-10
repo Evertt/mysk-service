@@ -49,6 +49,10 @@
 		`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
 </script>
 
+<svelte:head>
+	<title>{m.transport_driver_title()}</title>
+</svelte:head>
+
 <div class="mx-auto flex w-full max-w-md flex-col gap-4">
 	<div>
 		<h1 class="text-2xl font-semibold">{m.transport_driver_title()}</h1>
