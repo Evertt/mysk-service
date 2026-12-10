@@ -18,7 +18,12 @@ import { getTimeZone } from "#lib/dates.ts";
 import { type OrderPriority, orderPriorities, type ReportFault } from "#lib/models.ts";
 import { isOneOf } from "#lib/one-of.ts";
 import { getLocale } from "#lib/paraglide/runtime.js";
-import { inTenant, tenantJoin } from "#lib/server/auth/index.ts";
+import {
+	type CustomerAccess,
+	customerOrders,
+	inTenant,
+	tenantJoin,
+} from "#lib/server/auth/index.ts";
 import { db } from "#lib/server/db/index.ts";
 import {
 	customer,
@@ -520,4 +525,20 @@ async function proposeFor(facts: Facts, now: Temporal.Instant): Promise<Triage> 
 		})),
 		slot: await suggestSlot(facts.candidates, priority, deadline, now),
 	};
+}
+
+/**
+ * What the customer's contact is told of the assistant's proposal for their report awaiting
+ * acceptance, in the portal: its urgency, by when someone responds, and whether they'll be phoned;
+ * not the reason, the engineer or the briefing, which are the planner's. None for an order the
+ * contact may not read (another customer's, at a site they don't see) or one no longer awaiting.
+ */
+export async function customerTriage(access: CustomerAccess, number: string) {
+	const [found] = await db
+		.select({ status: order.status })
+		.from(order)
+		.where(and(inTenant(order), eq(order.number, number), customerOrders(access)));
+	if (found?.status !== "awaiting_acceptance") return null;
+	const { priority, respondBefore: before, callNow } = await triageReport(number);
+	return { priority, respondBefore: before, callNow };
 }

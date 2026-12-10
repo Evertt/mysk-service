@@ -49,6 +49,10 @@ mee te nemen; zonder sleutel bepalen trefwoorden alleen de urgentie. **Voorstel 
 acceptatievenster in met die monteur en dat tijdslot. De planner beslist nog steeds: er verandert
 niets tot hij accepteert.
 
+De klant ziet er ook iets van: op de pagina van zijn melding in het portaal staat, zolang die wacht,
+een kaart dat hij is ontvangen, hoe urgent de assistent hem inschat en vóór wanneer iemand reageert,
+en, als de assistent zou bellen, dat er gebeld wordt. Niet de reden, de monteur of de briefing.
+
 ## Zolang er niet beslist is, is het geen werk
 
 Een te accepteren opdracht blijft bewust buiten alles wat werk telt of plant:

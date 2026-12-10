@@ -50,6 +50,10 @@ a briefing for the engineer, an estimate and the parts to bring; without one, ke
 the urgency alone. **Take over proposal** fills in the accept dialog with that engineer and slot.
 The planner still decides: nothing changes until they accept.
 
+The customer sees part of it too: on their report's page in the portal, while it waits, a card says
+it was received, how urgent the assistant rates it and by when someone will respond, and, when the
+assistant would call them, that they'll be called. Not the reason, the engineer or the briefing.
+
 ## Until it's decided, it isn't work
 
 An order awaiting acceptance is deliberately kept out of everything that counts or plans work:
