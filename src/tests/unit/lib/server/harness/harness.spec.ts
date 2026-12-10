@@ -63,6 +63,7 @@ describe("the database", () => {
 		);
 		expect(organizations.map((o) => o.name)).toEqual([
 			"Fieldworks Noord",
+			"Salvo Connect",
 			"SHLTR",
 			"Fieldworks Zuid",
 		]);

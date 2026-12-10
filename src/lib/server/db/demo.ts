@@ -1,8 +1,9 @@
 /**
  * The demo organizations and accounts the seed creates, see "Demo login" in README.md. Shared by
  * the seed and the end-to-end tests, which sign in with them. The demo is of Dutch field-service
- * companies, so the names are Dutch: two Fieldworks installers, and SHLTR, the client whose
- * business the third shows (`docs/plans/shltr-domain.md`).
+ * companies, so the names are Dutch: two Fieldworks installers, SHLTR, the client whose
+ * business the third shows (`docs/plans/shltr-domain.md`), and Salvo Connect, SHLTR's service of
+ * Castell's Salvo dock safety systems ("powered by SOLOFY Connect", `seed/salvo/`).
  */
 import type { DemoCustomerLink } from "./seed/portal.ts";
 
@@ -14,6 +15,7 @@ export const demoOrganizations = {
 	north: { id: "org-north", name: "Fieldworks Noord" },
 	south: { id: "org-south", name: "Fieldworks Zuid" },
 	shltr: { id: "org-shltr", name: "SHLTR" },
+	salvo: { id: "org-salvo", name: "Salvo Connect" },
 } as const;
 
 /**
@@ -155,5 +157,54 @@ export const demoUsers: DemoUser[] = [
 		email: HEAD_OFFICE.email,
 		memberships: [{ organizationId: "org-shltr", role: "customer" }],
 		customerIn: { organizationId: "org-shltr", customer: HEAD_OFFICE.customer },
+	},
+	// Salvo Connect's people, in Salvo Connect only (last, so the others' places in this list stay).
+	{
+		name: "Bas van den Berg",
+		email: "owner@salvo.example",
+		memberships: [{ organizationId: "org-salvo", role: "owner" }],
+	},
+	{
+		name: "Lotte Janssen",
+		email: "planner@salvo.example",
+		memberships: [{ organizationId: "org-salvo", role: "member" }],
+	},
+	{
+		// SHLTR's Salvo service engineer, Salvo Connect's first.
+		name: "Martijn Vos",
+		email: "engineer@salvo.example",
+		memberships: [{ organizationId: "org-salvo", role: "engineer" }],
+		engineerIn: "org-salvo",
+	},
+	{
+		// Distributiecentrum Lelystad's facilities contact, who scans its 20 Salvo assets' QR codes.
+		name: "Esther Kramer",
+		email: "facilitair@dclelystad.example",
+		memberships: [{ organizationId: "org-salvo", role: "customer" }],
+		customerIn: {
+			organizationId: "org-salvo",
+			customer: "Distributiecentrum Lelystad",
+			reports: [
+				{
+					description: "Noodstop schakelkast dock 4 reageert niet; dock staat geblokkeerd.",
+					priority: "urgent",
+					hoursAgo: 1,
+					unit: "Salvo schakelkast Dock 04",
+				},
+				{
+					description: "Wheel-Lok dock 7 klemt bij het terugzetten.",
+					priority: "normal",
+					hoursAgo: 22,
+					unit: "Wheel-Lok Dock 07",
+				},
+				{
+					description: "Schakelkast dock 9 geeft steeds de melding 'sensor' op het display.",
+					priority: "high",
+					hoursAgo: 76,
+					unit: "Salvo schakelkast Dock 09",
+					decision: { accepted: true },
+				},
+			],
+		},
 	},
 ];
