@@ -20,6 +20,7 @@
 	let {
 		report,
 		selected = $bindable(false),
+		plannedTime,
 		onproposal,
 	}: {
 		report: {
@@ -31,6 +32,8 @@
 			units: string[];
 		};
 		selected?: boolean;
+		/** The time it's planned at in the batch, when another proposal took its own. */
+		plannedTime?: string;
 		onproposal: (slot: { engineerId: number; day: string; time: string } | null) => void;
 	} = $props();
 
@@ -93,7 +96,7 @@
 				<p>
 					<span class="font-medium">{triage.slot.engineerName}</span>,
 					{formatLongDay(Temporal.PlainDate.from(triage.slot.day))}
-					{m.orders_triage_at({ time: triage.slot.time })}
+					{m.orders_triage_at({ time: plannedTime ?? triage.slot.time })}
 					<span class="text-muted-foreground">
 						· {m.assistant_respond_before({ time: formatDateTime(triage.respondBefore) })}
 					</span>

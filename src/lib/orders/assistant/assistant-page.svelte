@@ -32,6 +32,24 @@
 	let slots = $state<Record<string, { engineerId: number; day: string; time: string } | null>>({});
 	let approving = $state(false);
 
+	/**
+	 * The time each proposal is planned at in this batch: proposals made one by one can give one
+	 * engineer the same slot twice, so a later one on a taken slot moves on by two hours.
+	 */
+	const plannedTimes = $derived.by(() => {
+		const taken = new Set<string>();
+		const times: Record<string, string> = {};
+		for (const report of queue) {
+			const slot = slots[report.number];
+			if (!slot) continue;
+			let [hour = 8, minute = 0] = slot.time.split(":").map(Number);
+			while (taken.has(`${slot.engineerId}/${slot.day}/${hour}:${minute}`) && hour < 17) hour += 2;
+			taken.add(`${slot.engineerId}/${slot.day}/${hour}:${minute}`);
+			times[report.number] = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+		}
+		return times;
+	});
+
 	const proposed = $derived(queue.filter((report) => slots[report.number] !== undefined).length);
 	const ticked = $derived(
 		queue.filter((report) => selected[report.number] && slots[report.number]),
@@ -40,7 +58,9 @@
 	async function approve() {
 		const batch = ticked.flatMap((report) => {
 			const slot = slots[report.number];
-			return slot ? [{ number: report.number, ...slot }] : [];
+			return slot
+				? [{ number: report.number, ...slot, time: plannedTimes[report.number] ?? slot.time }]
+				: [];
 		});
 		if (!batch.length) return;
 		approving = true;
@@ -135,6 +155,7 @@
 										() => selected[report.number] ?? false,
 										(value) => (selected[report.number] = value)
 									}
+									plannedTime={plannedTimes[report.number]}
 									onproposal={(slot) => (slots[report.number] = slot)}
 								/>
 								{#snippet pending()}
