@@ -6,19 +6,18 @@ import { demoAccount, demoOrganizationId, demoRoleOf } from "#routes/demo-accoun
 import { demoRoles } from "#routes/demo-roles.ts";
 
 describe("demoAccount", () => {
-	test("maps each role to its fixed SHLTR demo user and home", () => {
+	test("maps each role to its fixed Salvo Connect demo user and home", () => {
 		expect(
 			demoRoles.map((role) => [role, demoAccount(role)?.email, demoAccount(role)?.home]),
 		).toEqual([
-			["planner", "jan@shltr.example", "/"],
-			["engineer", "lev@shltr.example", "/my"],
-			["customer", "facilitair@riedel.example", "/portal"],
-			["headOffice", "hoofdkantoor@distributiecentrumzutphen.example", "/portal"],
+			["planner", "planner@salvo.example", "/"],
+			["engineer", "engineer@salvo.example", "/my"],
+			["customer", "facilitair@dclelystad.example", "/portal"],
 		]);
-		expect(demoOrganizationId).toBe(demoOrganizations.shltr.id);
+		expect(demoOrganizationId).toBe(demoOrganizations.salvo.id);
 	});
 
-	test("each account is a seeded demo user in SHLTR with the role its button is for", () => {
+	test("each account is a seeded demo user in Salvo Connect with the role its button is for", () => {
 		for (const role of demoRoles) {
 			const account = demoAccount(role)!;
 			const seeded = demoUsers.find((user) => user.email === account.email);
@@ -50,8 +49,7 @@ describe("demoAccount", () => {
 		expect(demoAccount("engineer")!.hasRole(["engineer", "admin"])).toBe(false);
 		expect(demoAccount("customer")!.hasRole(["member"])).toBe(false);
 		expect(demoAccount("customer")!.hasRole(["customer", "owner"])).toBe(false);
-		expect(demoAccount("headOffice")!.hasRole(["customer"])).toBe(true);
-		expect(demoAccount("headOffice")!.hasRole(["member"])).toBe(false);
+		expect(demoAccount("customer")!.hasRole(["customer"])).toBe(true);
 	});
 
 	test("knows the role of each demo account, and of no one else", () => {
