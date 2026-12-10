@@ -77,9 +77,12 @@
 					{formatLongDay(Temporal.PlainDate.from(triage.slot.day))}
 					{m.orders_triage_at({ time: triage.slot.time })}
 					<span class="text-muted-foreground">
-						· {triage.slot.matchesSpecialty
-							? m.orders_triage_specialty_match()
-							: m.orders_triage_no_specialty()} ·
+						{#if triage.slot.specialtyKnown}
+							· {triage.slot.matchesSpecialty
+								? m.orders_triage_specialty_match()
+								: m.orders_triage_no_specialty()}
+						{/if}
+						·
 						{m.orders_triage_jobs_that_day({ count: triage.slot.jobsThatDay })}
 					</span>
 				</dd>

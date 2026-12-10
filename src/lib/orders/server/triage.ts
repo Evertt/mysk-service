@@ -199,9 +199,11 @@ async function suggestSlot(
 			if (!quietest || jobs < quietest.jobs) quietest = { candidate, day, jobs };
 		}
 		if (!quietest) continue;
-		if (!best || quietest.jobs < best.jobs) best = quietest;
-		// An urgent report takes the first day anyone has room; others the first free day found.
-		if (priority === "urgent" || best.jobs === 0) break;
+		const inTime = Temporal.PlainDate.compare(day, horizon) <= 0;
+		if (!best || (inTime && quietest.jobs < best.jobs)) best = quietest;
+		// Urgent and high reports take the first day anyone has room; others the quietest day
+		// before the deadline (a free one ends the search).
+		if (priority === "urgent" || priority === "high" || best.jobs === 0 || !inTime) break;
 	}
 	if (!best) return null;
 
@@ -220,6 +222,7 @@ async function suggestSlot(
 		engineerId: best.candidate.id,
 		engineerName: best.candidate.name,
 		matchesSpecialty: best.candidate.matches,
+		specialtyKnown: candidates.some((each) => each.matches),
 		day: best.day.toString(),
 		time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
 		jobsThatDay: best.jobs,
@@ -364,19 +367,23 @@ A dock door, leveller or shelter can also be reported; treat them by the same ru
 4. Use the unit's history: the same fault again within weeks means the earlier repair didn't
    hold; raise by one level (never above urgent) and say so. Open reports on the same unit in the
    last 72 hours ("openReportsLast72h" > 0) mean this is probably a repeat of an open job; say that.
-5. "keywordRulesSay" is what a simple keyword filter concluded. Agree or disagree with it based
+5. "customerChose" is the urgency the customer picked in the portal: "urgent" there means they
+   reported a standstill ("Stilstand"). Believe a standstill unless the text clearly contradicts
+   it; never go below high for it.
+6. "keywordRulesSay" is what a simple keyword filter concluded. Agree or disagree with it based
    on the meaning, not the words: "geen probleem met de noodstop" is not an emergency.
-6. When the report is vague, choose normal and say what the planner should ask the customer.
+7. When the report is vague, choose normal and say what the planner should ask the customer.
 
 # Output fields
 
 - priority: one of urgent, high, normal, low.
 - callNow: true only for urgent reports where people may be at risk or a safety function is
   failing; the planner should phone the customer right away. False for a mere standstill.
-- reason: one or two short sentences for the planner: the decisive detail and why it leads to this
-  priority. Mention a repeat or a history pattern if there is one. No greetings, no hedging.
-- briefing: two or three short sentences for the engineer: what to check first on this specific
-  unit (model, likely cause), and anything to bring or to ask on arrival.
+- reason: at most two short sentences (max 35 words) for the planner: the decisive detail and why
+  it leads to this priority; mention a repeat or history pattern only if there is one. No
+  greetings, no hedging, don't restate the rules or the keyword filter.
+- briefing: at most three short sentences (max 50 words) for the engineer: what to check first on
+  this specific unit (model, likely cause), and what to ask on arrival.
 - estimatedHours: realistic hours on site, between 0.5 and 8, in steps of 0.5.
 - parts: likely parts to bring, plain names (e.g. "noodstopschakelaar", "Wheel-Lok sensor",
   "LED-module verkeerslicht", "Castell sleutelschakelaar"). Empty when unclear. Never invent part
@@ -412,6 +419,7 @@ async function claudeTriage(facts: Facts, rules: OrderPriority): Promise<Judgeme
 		report: {
 			description: facts.order.description,
 			fault: facts.order.fault,
+			customerChose: facts.order.priority,
 			customer: facts.order.customer,
 			reportedBy: facts.order.reporterName,
 		},
