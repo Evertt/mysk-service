@@ -19,3 +19,4 @@ export { default as OrderPhotosCard } from "./ui/order-photos-card.svelte";
 export { default as PhotoCount } from "./ui/photo-count.svelte";
 export { default as PhotoPicker } from "./ui/photo-picker.svelte";
 export { default as AssistantPage } from "./assistant/assistant-page.svelte";
+export { default as WorkCheckCard } from "./detail/work-check-card.svelte";

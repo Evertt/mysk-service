@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
 	import CheckCheckIcon from "@lucide/svelte/icons/check-check";
+	import ClipboardCheckIcon from "@lucide/svelte/icons/clipboard-check";
 	import ClockIcon from "@lucide/svelte/icons/clock";
 	import InboxIcon from "@lucide/svelte/icons/inbox";
 	import ListChecksIcon from "@lucide/svelte/icons/list-checks";
@@ -19,15 +20,17 @@
 	import PageHeader from "#lib/components/page-header.svelte";
 	import { formatNumber } from "#lib/i18n/index.ts";
 
-	import { approveProposals, getAssistantQueue } from "./assistant.remote.ts";
+	import { approveProposals, getAssistantQueue, getRecentWorkOrders } from "./assistant.remote.ts";
 	import ProposalRow from "./proposal-row.svelte";
+	import WorkOrderRow from "./work-order-row.svelte";
 
 	/** The minutes a planner spends on a report by hand: reading, checking the unit, finding a slot. */
 	const MANUAL_MINUTES = 12;
 
-	const queue = $derived(await getAssistantQueue());
+	const [queue, recent] = $derived(await Promise.all([getAssistantQueue(), getRecentWorkOrders()]));
 
 	let scanning = $state(false);
+	let checking = $state(false);
 	let selected = $state<Record<string, boolean>>({});
 	let slots = $state<Record<string, { engineerId: number; day: string; time: string } | null>>({});
 	let approving = $state(false);
@@ -235,4 +238,54 @@
 			</section>
 		</aside>
 	</div>
+
+	<section class="rounded-xl border bg-card" aria-labelledby="assistant-checks">
+		<header class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
+			<div>
+				<h3 id="assistant-checks" class="text-sm font-semibold">{m.orders_check_list_title()}</h3>
+				<p class="text-xs text-muted-foreground">{m.orders_check_list_text()}</p>
+			</div>
+			<Button
+				variant="secondary"
+				onclick={() => (checking = true)}
+				disabled={!recent.length || checking}
+				data-check-work-orders
+			>
+				<ClipboardCheckIcon data-icon="inline-start" />
+				{m.orders_check_list_run()}
+			</Button>
+		</header>
+		{#if !recent.length}
+			<p class="p-5 text-sm text-muted-foreground">{m.orders_check_list_empty()}</p>
+		{:else}
+			<ul class="divide-y">
+				{#each recent as workOrder (workOrder.number)}
+					{#if checking}
+						<svelte:boundary>
+							<WorkOrderRow {workOrder} />
+							{#snippet pending()}
+								<li class="flex flex-col gap-2 p-5">
+									<p class="text-sm font-medium">{workOrder.number} · {workOrder.description}</p>
+									<p class="inline-flex items-center gap-2 text-xs text-primary">
+										<SparklesIcon class="size-3.5 animate-pulse" aria-hidden="true" />
+										{m.assistant_thinking()}
+									</p>
+								</li>
+							{/snippet}
+							{#snippet failed()}
+								<li class="p-5 text-sm text-muted-foreground">
+									{workOrder.number} · {workOrder.description}
+								</li>
+							{/snippet}
+						</svelte:boundary>
+					{:else}
+						<li class="flex flex-col gap-1 p-5">
+							<p class="text-sm font-medium">{workOrder.number} · {workOrder.description}</p>
+							<p class="text-xs text-muted-foreground">{workOrder.customer}</p>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+	</section>
 </div>

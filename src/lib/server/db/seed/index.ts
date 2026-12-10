@@ -38,7 +38,7 @@ import { IdSpace } from "./ids.ts";
 import { generateLocations, seedQrToken } from "./locations.ts";
 import { runOrder, type SeedLogEntry, type SeedTenant, seedCollectors } from "./module-seed.ts";
 import { departToday } from "./orders.ts";
-import { generateSalvoTenant, HERO_CUSTOMER, salvoSignoffs } from "./salvo/index.ts";
+import { generateSalvoTenant, HERO_CUSTOMER, salvoNotes, salvoSignoffs } from "./salvo/index.ts";
 import { generateShltrTenant, shltrSignoffs } from "./shltr/index.ts";
 import { generateSites } from "./sites.ts";
 import { toDay, toMoment, toMomentOrNull } from "./temporal.ts";
@@ -152,6 +152,7 @@ const tenants = [
 		categories: salvoCategories,
 		generate: generateSalvoTenant,
 		signoffs: salvoSignoffs,
+		notes: salvoNotes,
 		simulations: ["docks"] as readonly string[],
 		ownFaker: true,
 	},
@@ -331,6 +332,13 @@ await db.transaction(async (tx) => {
 				orderId: rowId.order(s.orderId),
 				signedAt: toMoment(s.signedAt),
 			})),
+			// The notes engineers wrote on their orders (Salvo Connect's demo of the work order check).
+			orderNotes: ("notes" in tenant ? tenant.notes(data) : []).map((n) => ({
+				...n,
+				organizationId,
+				orderId: rowId.order(n.orderId),
+				createdAt: toMoment(n.createdAt),
+			})),
 		};
 
 		await insertRows(tx, schema.equipmentCategory, rows.categories);
@@ -342,6 +350,7 @@ await db.transaction(async (tx) => {
 		await insertRows(tx, order, rows.orders);
 		await insertRows(tx, schema.orderUnit, rows.orderUnits);
 		await insertRows(tx, schema.orderSignoff, rows.signoffs);
+		await insertRows(tx, schema.orderNote, rows.orderNotes);
 		// SHLTR's units' manuals and declarations; their files once the transaction has committed.
 		if (data.profile === "shltr") {
 			const unitIds = new Map(

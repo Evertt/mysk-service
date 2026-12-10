@@ -156,6 +156,86 @@ const plannedWork: Record<SalvoCategory, { type: OrderType; description: string 
 	dock_light: { type: "repair", description: "LED-module verkeerslicht vervangen" },
 };
 
+/**
+ * The work order check's demo (`checkWorkOrder()`): jobs finished in the last working days, with
+ * the engineer's notes (`salvoNotes()`). One is fine, one booked far more hours than such a job
+ * takes without saying why, and one left a worn part that needs a follow-up order.
+ */
+const demoChecks: {
+	customer: string;
+	unit: string;
+	engineer: string;
+	type: OrderType;
+	priority: OrderPriority;
+	description: string;
+	/** The working day it was done, from today (or the last before it), and when. */
+	day: number;
+	time: string;
+	laborHours: number;
+	notes: string[];
+}[] = [
+	{
+		customer: HERO_CUSTOMER,
+		unit: "Wheel-Lok Dock 04",
+		engineer: "Joost van der Linden",
+		type: "repair",
+		priority: "normal",
+		description: "Wielsensor Wheel-Lok Dock 04 vervangen",
+		day: -1,
+		time: "08:00",
+		laborHours: 1.5,
+		notes: [
+			"Wielsensor vervangen door nieuw exemplaar. Werking getest met drie vrachtwagens: Wheel-Lok vergrendelt en geeft correct vrij. Klant akkoord, dock weer in gebruik.",
+		],
+	},
+	{
+		customer: "Flevo Fresh Logistics",
+		unit: "Dockverkeerslicht Dock 02",
+		engineer: "Sven de Graaf",
+		type: "repair",
+		priority: "normal",
+		description: "LED-module dockverkeerslicht Dock 02 vervangen",
+		day: -2,
+		time: "07:30",
+		laborHours: 7.5,
+		notes: ["LED-module vervangen. Werkt weer."],
+	},
+	{
+		customer: "Transportbedrijf Kuipers",
+		unit: "Wheel-Lok Dock 02",
+		engineer: "Joost van der Linden",
+		type: "breakdown",
+		priority: "high",
+		description: "Wheel-Lok Dock 02 klemt bij het terugzetten, dock niet vrij te geven",
+		day: -1,
+		time: "13:00",
+		laborHours: 2,
+		notes: [
+			"Wheel-Lok losgemaakt, scharnier gereinigd en gesmeerd: werkt voorlopig weer. Scharnierbus en retourveer zijn sterk versleten, dit is een tijdelijke oplossing.",
+			"Advies aan klant: scharnierset en retourveer binnen 4 weken vervangen, anders loopt de Wheel-Lok weer vast en geeft de dock niet vrij. Contactpersoon is akkoord met een offerte.",
+		],
+	},
+];
+
+/**
+ * The notes on the work order check's demo orders, as their engineers wrote them when they were
+ * done (without an author: the seed has no engineer's account for every engineer).
+ */
+export function salvoNotes(
+	orders: readonly { id: number; description: string; completedAt: Date | null }[],
+) {
+	return demoChecks.flatMap((check) => {
+		const done = orders.find((one) => one.description === check.description);
+		if (!done?.completedAt) return [];
+		return check.notes.map((text, i) => ({
+			orderId: done.id,
+			userId: null,
+			text,
+			createdAt: new Date(done.completedAt!.getTime() - (check.notes.length - i) * 2 * MINUTE),
+		}));
+	});
+}
+
 /** Salvo Connect's orders (oldest first, ids from 1), like `generateOrders`'. */
 export function generateSalvoOrders(
 	faker: Faker,
@@ -441,6 +521,29 @@ export function generateSalvoOrders(
 			createdAt,
 		};
 	});
+
+	// --- The work order check's demo: three jobs finished in the last days (`demoChecks`) --------
+	// Made without the faker, so the rest stays as it was.
+	for (const check of demoChecks) {
+		const owner = customer(check.customer);
+		const unit = unitNamed(owner, check.unit);
+		const day = onWorkingDay(check.day);
+		const scheduledFor = new Date(dayAt(day).getTime() + minutesOf(check.time) * MINUTE);
+		const completedAt = new Date(scheduledFor.getTime() + check.laborHours * HOUR + 20 * MINUTE);
+		orders.push({
+			customerId: owner.id,
+			equipmentIds: [unit.id],
+			engineerId: engineers.find((engineer) => engineer.name === check.engineer)!.id,
+			type: check.type,
+			status: "completed",
+			priority: check.priority,
+			description: check.description,
+			scheduledFor,
+			completedAt,
+			laborHours: check.laborHours,
+			createdAt: new Date(scheduledFor.getTime() - 2 * DAY),
+		});
+	}
 
 	return orders
 		.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())

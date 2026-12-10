@@ -15,7 +15,11 @@ import type { DemoProfile, SeedEquipment, TenantData, TenantSteps } from "../ten
 import { generateSalvoCustomers } from "./customers.ts";
 import { generateSalvoEngineers } from "./engineers.ts";
 import { generateSalvoEquipment } from "./equipment.ts";
-import { generateSalvoOrders, updateSalvoEquipmentStatus } from "./orders.ts";
+import {
+	generateSalvoOrders,
+	salvoNotes as notesOf,
+	updateSalvoEquipmentStatus,
+} from "./orders.ts";
 
 export { HERO_CUSTOMER } from "./customers.ts";
 
@@ -48,6 +52,9 @@ export function generateSalvoTenant(faker: Faker, steps: TenantSteps[] = []) {
 	};
 	return { data, placed };
 }
+
+/** The notes on Salvo Connect's orders: the work order check's demo jobs' (`./orders.ts`). */
+export const salvoNotes = (data: TenantData) => notesOf(data.orders);
 
 /** The sign-offs of Salvo Connect's done orders, as SHLTR's (`../shltr/signoffs.ts`). */
 export const salvoSignoffs = (data: TenantData) =>
