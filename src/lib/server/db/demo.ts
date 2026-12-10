@@ -16,6 +16,7 @@ export const demoOrganizations = {
 	south: { id: "org-south", name: "Fieldworks Zuid" },
 	shltr: { id: "org-shltr", name: "SHLTR" },
 	salvo: { id: "org-salvo", name: "Salvo Connect" },
+	amex: { id: "org-amex", name: "AMEX Logistics" },
 } as const;
 
 /**
@@ -233,5 +234,18 @@ export const demoUsers: DemoUser[] = [
 				},
 			],
 		},
+	},
+	// AMEX Logistics's people (SOLOFY Connect's TMS/WMS demo), in AMEX only: its planner, the
+	// handbook's signed-in user, and its first driver.
+	{
+		name: "Jaap Wisse",
+		email: "planner@amex.example",
+		memberships: [{ organizationId: "org-amex", role: "member" }],
+	},
+	{
+		name: "Kees Vos",
+		email: "driver@amex.example",
+		memberships: [{ organizationId: "org-amex", role: "engineer" }],
+		engineerIn: "org-amex",
 	},
 ];
