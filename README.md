@@ -45,8 +45,8 @@ npm run dev -- --open
 
 ## Demo login
 
-Everything except the login page needs a signed-in user. `pnpm run db:seed` creates three demo
-organizations (tenants) and eleven demo users, all with the password `fieldworks-demo` (set in
+Everything except the login page needs a signed-in user. `pnpm run db:seed` creates four demo
+organizations (tenants) and fifteen demo users, all with the password `fieldworks-demo` (set in
 `DEMO_PASSWORD` in `src/lib/server/db/demo.ts`):
 
 | Name              | Email                                            | Organizations                                                      |
@@ -62,6 +62,10 @@ organizations (tenants) and eleven demo users, all with the password `fieldworks
 | Bram de Wit       | `klant@fieldworks.example`                       | customer contact of Noord's first customer                         |
 | Sanne Bakker      | `inkoop@pakhuis7.example`                        | customer contact of Pakhuis 7 (SHLTR)                              |
 | Ilse Brouwer      | `hoofdkantoor@distributiecentrumzutphen.example` | head office of Distributiecentrum Zutphen, all three sites (SHLTR) |
+| Bas van den Berg  | `owner@salvo.example`                            | owner of Salvo Connect                                             |
+| Lotte Janssen     | `planner@salvo.example`                          | member (planner) of Salvo Connect                                  |
+| Martijn Vos       | `engineer@salvo.example`                         | engineer in Salvo Connect                                          |
+| Esther Kramer     | `facilitair@dclelystad.example`                  | customer contact of Distributiecentrum Lelystad (Salvo Connect)    |
 
 The demo data is a Dutch field-service company's, so its names, descriptions and notes are in
 Dutch whatever language you use the app in (stored text stays in the language it was written in).
@@ -108,6 +112,19 @@ breakdowns) and the coming weeks planned, its parts shop's fourteen parts as mat
 contracts named as it names them ("Full service 24/7", "Onderhoud + keuring", …, in the notes). The
 mockup's planning is this week's and the next weeks'. Its people are in SHLTR only; Lev is linked to
 its first engineer, like Erik in Noord. The data is in `src/lib/server/db/seed/shltr/`.
+
+Salvo Connect ("powered by SOLOFY Connect") is SHLTR's service of Castell's Salvo dock safety
+systems: every asset at a customer's docks (Salvo schakelkast, Wheel-Lok, sleutelinterlock,
+dockverkeerslicht) has its QR code, which the customer scans for the asset's details, manuals,
+history and inspections, and to report a fault. Its demo organization has the docks (live, with the
+simulation), maintenance, checklists, contracts and schedule modules, eight made-up logistics
+customers with 126 assets, a year of half-yearly visits (keuring and maintenance in turn),
+breakdowns and repairs, and the coming weeks planned. Distributiecentrum Lelystad is the pitch's
+example: one distribution centre with 20 Salvo assets (docks 01–10, each a schakelkast and a
+Wheel-Lok), its manuals, keuring reports and EC declarations, its keuring planned in two weeks, and
+Esther's reports, the newest an urgent one awaiting acceptance ("Noodstop schakelkast dock 4
+reageert niet"). Martijn is linked to its first engineer. The data is in
+`src/lib/server/db/seed/salvo/`.
 
 These are local demo accounts; don't seed them into a real deployment.
 
