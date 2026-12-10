@@ -9,6 +9,7 @@
  */
 import { asc, eq } from "drizzle-orm";
 
+import { demoOrganizations } from "#lib/server/db/demo.ts";
 import { insertRows } from "#lib/server/db/parameters.ts";
 import { customer, engineer } from "#lib/server/db/schema.ts";
 import { HOUR, MINUTE, today } from "#lib/server/db/seed/clock.ts";
@@ -329,6 +330,8 @@ const customersOrder = [
 export default defineSeed({
 	async run({ tx, tenants, count }) {
 		for (const tenant of tenants) {
+			// The demo data is AMEX Logistics's; SHLTR, which has every module, gets none of it.
+			if (tenant.id !== demoOrganizations.amex.id) continue;
 			const organizationId = tenant.id;
 			const engineers = await tx
 				.select({ id: engineer.id, name: engineer.name })

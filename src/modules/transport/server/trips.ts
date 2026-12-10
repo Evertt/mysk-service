@@ -56,7 +56,7 @@ const tripColumns = {
 };
 
 /** The tenant's drivers, with their names, and its vehicles. */
-export async function fleet() {
+async function fleet() {
 	const [drivers, vehicles] = await Promise.all([
 		db
 			.select({
@@ -83,7 +83,7 @@ export async function fleet() {
 }
 
 /** The trips that start on `day`, earliest first, with their stops. */
-export async function tripsOn(day: Temporal.PlainDate) {
+async function tripsOn(day: Temporal.PlainDate) {
 	const trips = await db
 		.select(tripColumns)
 		.from(transportTrip)
@@ -157,7 +157,7 @@ export async function planningOf(day: Temporal.PlainDate) {
 }
 
 /** A rule's refusal in words, for the planner. */
-export function problemText(problem: Problem, trips: readonly { id: number; number: string }[]) {
+function problemText(problem: Problem, trips: readonly { id: number; number: string }[]) {
 	const number = (id: number) => trips.find((trip) => trip.id === id)?.number ?? String(id);
 	switch (problem.rule) {
 		case "capacity":

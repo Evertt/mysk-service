@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "07c89323-55d4-4f3c-9ff7-53afe47de3d3",
+  "id": "85024b35-201a-4d0a-a973-8287f2b116a7",
   "prevId": "80ebd068-eca6-4cb9-a31b-b3016f77328b",
   "tables": {
     "account": {
@@ -10667,8 +10667,7 @@
             "organization_id",
             "location_id"
           ],
-          "isUnique": true,
-          "where": "\"transport_pallet\".\"location_id\" is not null"
+          "isUnique": true
         },
         "transport_pallet_customer": {
           "name": "transport_pallet_customer",

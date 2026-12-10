@@ -132,8 +132,7 @@ const tenants = [
 	{
 		...demoOrganizations.shltr,
 		slug: "shltr",
-		// All but AMEX's transport (SOLOFY Connect's TMS/WMS), which is AMEX Logistics's only.
-		modules: moduleIds.filter((id) => id !== "transport") as string[],
+		modules: [...moduleIds] as string[],
 		seed: 20261016,
 		categories: shltrCategories,
 		generate: generateShltrTenant,

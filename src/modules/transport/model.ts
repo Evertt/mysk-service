@@ -57,7 +57,6 @@ export type WarehouseStep = (typeof warehouseSteps)[number];
 
 /** The depot's zones, each with its locations (`A-01-01`…). */
 export const zones = ["A", "B", "C", "D"] as const;
-export type Zone = (typeof zones)[number];
 
 /** The receiving docks. */
 export const docks = ["Dock 1", "Dock 2", "Dock 3", "Dock 4"] as const;
@@ -66,16 +65,10 @@ export const docks = ["Dock 1", "Dock 2", "Dock 3", "Dock 4"] as const;
 export const PALLET_PLACES = 33;
 
 /** CO2 per litre of diesel, in grams (GLEC / ISO 14083). */
-export const CO2_GRAMS_PER_LITRE = 3240;
+const CO2_GRAMS_PER_LITRE = 3240;
 
 /** Storage: cents per pallet per day. */
 export const STORAGE_CENTS_PER_PALLET_DAY = 85;
-
-/** The charter carriers and their rate per pallet, in cents. */
-export const carriers = [
-	{ name: "Van der Meer Transport", centsPerPallet: 3800 },
-	{ name: "Flevo Charters", centsPerPallet: 4100 },
-] as const;
 
 /** Whether a trip still waits for a driver. */
 export const isUnassigned = (trip: { status: TripStatus; driverId: number | null }) =>
@@ -83,10 +76,6 @@ export const isUnassigned = (trip: { status: TripStatus; driverId: number | null
 
 /** A trip's estimated CO2 in grams, from its fuel. */
 export const co2Grams = (fuelLitres: number) => Math.round(fuelLitres * CO2_GRAMS_PER_LITRE);
-
-/** A trip's margin as a fraction of its revenue (0 without revenue). */
-export const margin = (revenueCents: number, costCents: number) =>
-	revenueCents > 0 ? (revenueCents - costCents) / revenueCents : 0;
 
 /** The departments the weekly report adds up per. */
 export interface DepartmentFigures {

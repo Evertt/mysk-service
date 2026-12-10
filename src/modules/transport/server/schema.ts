@@ -1,4 +1,3 @@
-import { sql } from "drizzle-orm";
 import { index, integer, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { createdAt, day, moment, tenantRef, tenantTable } from "#lib/server/db/columns.ts";
@@ -142,9 +141,8 @@ export const transportPallet = tenantTable(
 	},
 	(table) => [
 		uniqueIndex("transport_pallet_barcode").on(table.organizationId, table.barcode),
-		uniqueIndex("transport_pallet_location")
-			.on(table.organizationId, table.locationId)
-			.where(sql`${table.locationId} is not null`),
+		// SQLite lets several rows have no location: only stored pallets are held to one each.
+		uniqueIndex("transport_pallet_location").on(table.organizationId, table.locationId),
 		index("transport_pallet_customer").on(table.organizationId, table.customerId),
 		tenantRef(table, table.customerId, customer, { onDelete: "cascade" }),
 		tenantRef(table, table.locationId, transportLocation),

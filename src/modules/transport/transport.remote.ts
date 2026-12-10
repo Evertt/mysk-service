@@ -6,7 +6,7 @@
 import * as v from "valibot";
 
 import { currentDay, getTimeZone, isDay } from "#lib/dates.ts";
-import { recordId } from "#lib/schema.ts";
+import { recordId, wholeIn } from "#lib/schema.ts";
 
 import { palletConditions, warehouseSteps } from "./model.ts";
 import { command, query } from "./remote-functions.ts";
@@ -62,7 +62,7 @@ export const createTripFromDraft = command(
 	v.object({
 		customerId: recordId(),
 		reference: optional(64),
-		pallets: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(99)),
+		pallets: wholeIn({ min: 1, max: 99 }),
 		condition: v.picklist(palletConditions),
 		pickupName: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.maxLength(120)),
 		pickupAddress: optional(200),

@@ -126,7 +126,7 @@
 	"transport_planning_no_driver": "{trip} heeft nog geen chauffeur: wijs toe vóór vertrek.",
 	"transport_planning_timeline": "Tijdlijn",
 	"transport_planning_trips": "Ritten",
-	"transport_kpi_trips": "Ritten vandaag",
+	"transport_kpi_trips": "Ritten",
 	"transport_kpi_done": "{count} voltooid",
 	"transport_kpi_on_the_way": "Onderweg",
 	"transport_kpi_on_the_way_detail": "actief op de weg",

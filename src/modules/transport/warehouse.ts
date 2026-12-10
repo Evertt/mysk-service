@@ -5,7 +5,7 @@
  * picked. The server applies a move only after these allow it, in one transaction
  * (`server/warehouse.ts`); the database's unique location index backs it up.
  */
-import type { PalletStatus, WarehouseStep } from "./model.ts";
+import type { PalletStatus } from "./model.ts";
 
 export interface PalletState {
 	id: number;
@@ -34,13 +34,6 @@ export interface Move {
 	dock: string | null;
 	locationId: number | null;
 }
-
-/** The status a step expects a pallet in. */
-export const expectedStatus: Record<WarehouseStep, PalletStatus> = {
-	inbound: "announced",
-	putaway: "received",
-	picking: "stored",
-};
 
 /** Receiving a pallet at `dock`: only an announced pallet. */
 export function receive(pallet: PalletState | undefined, dock: string): Move | ScanRefusal {

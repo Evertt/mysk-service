@@ -37,7 +37,7 @@ CREATE TABLE `transport_pallet` (
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `transport_pallet_barcode` ON `transport_pallet` (`organization_id`,`barcode`);--> statement-breakpoint
-CREATE UNIQUE INDEX `transport_pallet_location` ON `transport_pallet` (`organization_id`,`location_id`) WHERE "transport_pallet"."location_id" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX `transport_pallet_location` ON `transport_pallet` (`organization_id`,`location_id`);--> statement-breakpoint
 CREATE INDEX `transport_pallet_customer` ON `transport_pallet` (`organization_id`,`customer_id`);--> statement-breakpoint
 CREATE TABLE `transport_scan` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,

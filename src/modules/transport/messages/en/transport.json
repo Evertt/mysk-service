@@ -126,7 +126,7 @@
 	"transport_planning_no_driver": "{trip} has no driver yet: assign one before departure.",
 	"transport_planning_timeline": "Timeline",
 	"transport_planning_trips": "Trips",
-	"transport_kpi_trips": "Trips today",
+	"transport_kpi_trips": "Trips",
 	"transport_kpi_done": "{count} done",
 	"transport_kpi_on_the_way": "On the way",
 	"transport_kpi_on_the_way_detail": "active on the road",
