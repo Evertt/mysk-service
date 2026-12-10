@@ -75,14 +75,4 @@ export const roleCards: readonly RoleCard[] = [
 		],
 		[m.wiki_roles_customer_cannot_1],
 	),
-	card(
-		"headOffice",
-		"customer",
-		[
-			m.wiki_roles_head_office_can_1,
-			m.wiki_roles_head_office_can_2,
-			m.wiki_roles_head_office_can_3,
-		],
-		[m.wiki_roles_head_office_cannot_1],
-	),
 ];

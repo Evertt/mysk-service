@@ -1,11 +1,11 @@
 /**
- * The SHLTR demo's one-click sign-in (`demo.remote.ts`: the login page's buttons and the user
+ * The Salvo Connect demo's one-click sign-in (`demo.remote.ts`: the login page's buttons and the user
  * menus' "View as"): which demo user each role signs in as, and whether an account is that user.
  * The client sends only a role's name; the account is fixed here, never taken from the request.
  */
 import { isManager, type ShellName, shellOf, shells } from "#lib/auth/index.ts";
 import { isOneOf } from "#lib/one-of.ts";
-import { demoOrganizations, HEAD_OFFICE } from "#lib/server/db/demo.ts";
+import { demoOrganizations } from "#lib/server/db/demo.ts";
 
 import { type DemoRole, demoRoles } from "./demo-roles.ts";
 
@@ -19,7 +19,7 @@ interface DemoAccount {
 }
 
 /** The organization every demo account is in, and the session works in. */
-export const demoOrganizationId = demoOrganizations.shltr.id;
+export const demoOrganizationId = demoOrganizations.salvo.id;
 
 /** The demo user `email`, whose roles put them in `shell` (and pass `also`), starting at its home. */
 const inShell = (
@@ -33,20 +33,16 @@ const inShell = (
 });
 
 const demoAccounts: Record<DemoRole, DemoAccount> = {
-	// Jan Weggemans, SHLTR's planner: in the office, managing nothing (no owner or admin, see
-	// `demo-roles.ts`).
+	// Lotte Janssen, Salvo Connect's planner: in the office, managing nothing.
 	planner: inShell(
-		"jan@shltr.example",
+		"planner@salvo.example",
 		"office",
 		(roles) => roles.includes("member") && !isManager(roles),
 	),
-	// Lev Hoekstra, SHLTR's field engineer.
-	engineer: inShell("lev@shltr.example", "engineer"),
-	// Marieke Verhoeven, Riedel's facilities contact (a partner with a wallet).
-	customer: inShell("facilitair@riedel.example", "customer"),
-	// Ilse Brouwer, Distributiecentrum Zutphen's head office: a contact who sees all three of its
-	// sites, for the sites overview.
-	headOffice: inShell(HEAD_OFFICE.email, "customer"),
+	// Martijn Vos, the service engineer.
+	engineer: inShell("engineer@salvo.example", "engineer"),
+	// Esther Kramer, Distributiecentrum Lelystad's facilities contact.
+	customer: inShell("facilitair@dclelystad.example", "customer"),
 };
 
 /** The account a demo button signs in as, or `undefined` for anything that isn't a demo role. */
