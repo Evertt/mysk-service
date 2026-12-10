@@ -9,12 +9,14 @@ const demoMemberRoles = {
 	planner: ["member"],
 	engineer: ["engineer"],
 	customer: ["customer"],
-	headOffice: ["customer"],
+	energy: ["owner"],
+	transport: ["member"],
 } as const;
 
 describe("the role switcher's cards", () => {
-	test("there is a card per demo role, in the login page's order", () => {
-		expect(roleCards.map((card) => card.role)).toEqual([...demoRoles]);
+	test("there is a card per kind of person, in the login page's order", () => {
+		// The demo's energy and transport buttons are a planner's and an owner's again.
+		expect(roleCards.map((card) => card.role)).toEqual(demoRoles.slice(0, 3));
 	});
 
 	test("each card's home is its shell's home", () => {

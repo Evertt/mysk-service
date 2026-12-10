@@ -16,33 +16,45 @@ interface DemoAccount {
 	hasRole(roles: readonly string[]): boolean;
 	/** Where the role starts: its shell's home (the office dashboard, either portal). */
 	home: string;
+	/** The organization the account is in, and its session works in. */
+	organizationId: string;
 }
 
-/** The organization every demo account is in, and the session works in. */
-export const demoOrganizationId = demoOrganizations.salvo.id;
+/** The organizations of the demo accounts: where "View as" shows. */
+export const demoOrganizationIds = new Set([
+	demoOrganizations.salvo.id,
+	demoOrganizations.shltr.id,
+	"org-amex",
+]);
 
 /** The demo user `email`, whose roles put them in `shell` (and pass `also`), starting at its home. */
 const inShell = (
+	organizationId: string,
 	email: string,
 	shell: ShellName,
 	also: (roles: readonly string[]) => boolean = () => true,
 ): DemoAccount => ({
+	organizationId,
 	email,
 	hasRole: (roles) => shellOf(roles).name === shell && also(roles),
 	home: shells[shell].home,
 });
 
+const salvo = demoOrganizations.salvo.id;
+const notManaging = (roles: readonly string[]) => roles.includes("member") && !isManager(roles);
+
 const demoAccounts: Record<DemoRole, DemoAccount> = {
 	// Lotte Janssen, Salvo Connect's planner: in the office, managing nothing.
-	planner: inShell(
-		"planner@salvo.example",
-		"office",
-		(roles) => roles.includes("member") && !isManager(roles),
-	),
-	// Martijn Vos, the service engineer.
-	engineer: inShell("engineer@salvo.example", "engineer"),
+	planner: inShell(salvo, "planner@salvo.example", "office", notManaging),
+	// Martijn Vos, Salvo's service engineer.
+	engineer: inShell(salvo, "engineer@salvo.example", "engineer"),
 	// Esther Kramer, Distributiecentrum Lelystad's facilities contact.
-	customer: inShell("facilitair@dclelystad.example", "customer"),
+	customer: inShell(salvo, "facilitair@dclelystad.example", "customer"),
+	// SHLTR's owner, for the energy module's control (a manager's): only on the demo's own worker,
+	// whose data is the demo's.
+	energy: inShell(demoOrganizations.shltr.id, "owner@shltr.example", "office"),
+	// AMEX Logistics' planner, for the transport and warehouse module.
+	transport: inShell("org-amex", "planner@amex.example", "office", notManaging),
 };
 
 /** The account a demo button signs in as, or `undefined` for anything that isn't a demo role. */

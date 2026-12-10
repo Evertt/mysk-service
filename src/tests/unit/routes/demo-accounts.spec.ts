@@ -2,7 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { isManager } from "#lib/auth/index.ts";
 import { demoOrganizations, demoUsers } from "#lib/server/db/demo.ts";
-import { demoAccount, demoOrganizationId, demoRoleOf } from "#routes/demo-accounts.server.ts";
+import { demoAccount, demoOrganizationIds, demoRoleOf } from "#routes/demo-accounts.server.ts";
 import { demoRoles } from "#routes/demo-roles.ts";
 
 describe("demoAccount", () => {
@@ -13,23 +13,26 @@ describe("demoAccount", () => {
 			["planner", "planner@salvo.example", "/"],
 			["engineer", "engineer@salvo.example", "/my"],
 			["customer", "facilitair@dclelystad.example", "/portal"],
+			["energy", "owner@shltr.example", "/"],
+			["transport", "planner@amex.example", "/"],
 		]);
-		expect(demoOrganizationId).toBe(demoOrganizations.salvo.id);
+		expect(demoOrganizationIds.has(demoOrganizations.salvo.id)).toBe(true);
 	});
 
-	test("each account is a seeded demo user in Salvo Connect with the role its button is for", () => {
-		for (const role of demoRoles) {
+	test("each account is a seeded demo user in its organization with the role its button is for", () => {
+		// The transport planner is seeded with AMEX Logistics' own data, not in `demoUsers`.
+		for (const role of demoRoles.filter((role) => role !== "transport")) {
 			const account = demoAccount(role)!;
 			const seeded = demoUsers.find((user) => user.email === account.email);
 			expect(seeded?.memberships, role).toEqual([
-				{ organizationId: demoOrganizationId, role: expect.any(String) },
+				{ organizationId: account.organizationId, role: expect.any(String) },
 			]);
 			expect(account.hasRole([seeded!.memberships[0].role]), role).toBe(true);
 		}
 	});
 
-	test("none is an owner or admin: the sign-in is passwordless", () => {
-		for (const role of demoRoles) {
+	test("none but the energy demo's owner is an owner or admin: the sign-in is passwordless", () => {
+		for (const role of demoRoles.filter((role) => role !== "energy" && role !== "transport")) {
 			const account = demoAccount(role)!;
 			const seeded = demoUsers.find((user) => user.email === account.email)!;
 			expect(isManager(seeded.memberships.map((m) => m.role)), role).toBe(false);
@@ -54,13 +57,7 @@ describe("demoAccount", () => {
 
 	test("knows the role of each demo account, and of no one else", () => {
 		for (const role of demoRoles) expect(demoRoleOf(demoAccount(role)!.email)).toBe(role);
-		for (const email of [
-			"owner@shltr.example",
-			"admin@fieldworks.example",
-			"JAN@shltr.example",
-			"",
-			"admin",
-		]) {
+		for (const email of ["admin@fieldworks.example", "JAN@shltr.example", "", "admin"]) {
 			expect(demoRoleOf(email), email).toBeUndefined();
 		}
 	});

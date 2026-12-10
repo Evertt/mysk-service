@@ -17,7 +17,7 @@ import { db } from "#lib/server/db/index.ts";
 import { user } from "#lib/server/db/schema.ts";
 import { forAnyone } from "#lib/server/remote-functions.ts";
 
-import { demoAccount, demoOrganizationId, demoRoleOf } from "./demo-accounts.server.ts";
+import { demoAccount, demoOrganizationIds, demoRoleOf } from "./demo-accounts.server.ts";
 
 /** Whether the login page shows the demo buttons. */
 export const demoSignInEnabled = forAnyone.query(() => DEMO_SIGN_IN);
@@ -32,7 +32,11 @@ async function checkedAccount(role: unknown) {
 	if (!account) error(400, m.auth_demo_unknown());
 	const [found] = await db.select({ id: user.id }).from(user).where(eq(user.email, account.email));
 	const tenant = found && (await loadTenant(found.id, null));
-	if (!tenant || tenant.organizationId !== demoOrganizationId || !account.hasRole(tenant.roles)) {
+	if (
+		!tenant ||
+		tenant.organizationId !== account.organizationId ||
+		!account.hasRole(tenant.roles)
+	) {
 		error(404, m.auth_demo_unavailable());
 	}
 	return account;
@@ -75,7 +79,7 @@ export const demoSignIn = forAnyone.form("unchecked", async (data: { role: strin
  */
 function inDemo() {
 	const { user, tenant } = getRequestEvent().locals;
-	return DEMO_SIGN_IN && !!user && tenant?.organizationId === demoOrganizationId;
+	return DEMO_SIGN_IN && !!user && !!tenant && demoOrganizationIds.has(tenant.organizationId);
 }
 
 /**
