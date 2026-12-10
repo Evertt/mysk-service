@@ -280,6 +280,7 @@ async function triageFacts(number: string) {
 	const duplicates = history.filter(
 		(each) =>
 			Temporal.Instant.compare(each.createdAt, since) >= 0 &&
+			each.type === "breakdown" &&
 			each.status !== "cancelled" &&
 			each.status !== "completed" &&
 			each.status !== "invoiced",
