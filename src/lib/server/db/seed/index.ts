@@ -30,6 +30,7 @@ import { moduleSeeds } from "../module-seeds.gen.ts";
 import * as moduleSchema from "../modules.gen.ts";
 import { insertRows } from "../parameters.ts";
 import * as schema from "../schema.ts";
+import { generateAmexTenant } from "./amex/index.ts";
 import { salvoCategories, seedCategories, shltrCategories } from "./categories.ts";
 import { addDays, now } from "./clock.ts";
 import { generateDemoDocuments, generateSalvoDocuments, storeDemoFiles } from "./documents.ts";
@@ -78,7 +79,7 @@ const fieldworksTenant =
  * (Salvo's dock time management, the energy module's meters and doors, the parts shop for its
  * partners), so North and South are the tenants without them.
  */
-const shltrOnly: readonly string[] = ["docks", "energy", "parts-shop"];
+const shltrOnly: readonly string[] = ["docks", "energy", "parts-shop", "transport"];
 
 /**
  * The modules SHLTR's demo simulates (`#lib/server/simulation.ts`): its Salvo docks and its P1
@@ -154,6 +155,16 @@ const tenants = [
 		signoffs: salvoSignoffs,
 		notes: salvoNotes,
 		simulations: ["docks"] as readonly string[],
+		ownFaker: true,
+	},
+	{
+		// AMEX Logistics (`amex/`), SOLOFY Connect's TMS/WMS demo: the transport module only.
+		...demoOrganizations.amex,
+		slug: "amex",
+		modules: ["transport"] as string[],
+		seed: 20261211,
+		categories: salvoCategories.slice(0, 0),
+		generate: generateAmexTenant,
 		ownFaker: true,
 	},
 ];
